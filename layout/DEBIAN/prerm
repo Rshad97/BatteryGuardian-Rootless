@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+prefix="${DPKG_ROOT:-}/var/jb"
+case "${1:-}" in
+ remove|deconfigure)
+  "$prefix/usr/libexec/batteryguardian/bgrestore" remove
+  if [ -x "$prefix/usr/bin/uicache" ]; then "$prefix/usr/bin/uicache" -u "$prefix/Applications/BatteryGuardian.app"; fi
+  ;;
+esac

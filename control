@@ -1,0 +1,16 @@
+Package: com.rashad.batteryguardian
+Name: BatteryGuardian – Rootless
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Battery measurements, local history, charging reminders and reversible power profiles for rootless iOS.
+Maintainer: Rshad97
+Author: Rshad97
+Depends: firmware (>= 17.0), firmware (<< 18.0), ellekit, preferenceloader, uikittools
+Suggests: com.opa334.ccsupport
+Section: Utilities
+Tag: role::enduser
+Needs: respring
+Homepage: https://github.com/Rshad97/BatteryGuardian-Rootless
+Icon: https://rshad97.github.io/FreeFall-Rootless/assets/batteryguardian.png
+Depiction: https://rshad97.github.io/FreeFall-Rootless/depictions/batteryguardian/index.html
+SileoDepiction: https://rshad97.github.io/FreeFall-Rootless/depictions/batteryguardian/depiction.json

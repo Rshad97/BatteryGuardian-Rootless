@@ -1,0 +1,78 @@
+name: Build and verify BatteryGuardian
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: batteryguardian-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test policy, storage and configuration
+        run: |
+          set -euo pipefail
+          python3 scripts/embed.py
+          git diff --exit-code -- Core/Schema.inc
+          cc -std=c11 -O2 -Wall -Wextra -Werror Core/Policy.c Tests/policy.c -o /tmp/bg-policy
+          /tmp/bg-policy
+          python3 Tests/test_database.py
+          clang -fobjc-arc -DBG_HOST_TESTS -framework Foundation -lsqlite3 Core/{Common,BatteryAnalytics,PreferencesManager,AutomationEngine}.m Core/Policy.c Tests/model.m -o /tmp/bg-model
+          BG_TEST_DB="$RUNNER_TEMP/test-data" /tmp/bg-model
+      - name: Install pinned Theos and SDK
+        run: |
+          set -euo pipefail
+          brew install ldid dpkg
+          git clone --no-checkout https://github.com/theos/theos.git "$HOME/theos"
+          git -C "$HOME/theos" checkout 8167f59de02fd32cf45b16bfcb1330dfa5c9974c
+          git -C "$HOME/theos" submodule update --init --recursive
+          curl -fLsS --retry 3 https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz -o /tmp/bg-sdk.tar.xz
+          echo '5e0fd3f01266cce4ce012d4a99b38eb56578fca40d09edc81cd83dee958202fb  /tmp/bg-sdk.tar.xz' | shasum -a 256 -c -
+          mkdir -p "$HOME/theos/sdks"
+          tar xf /tmp/bg-sdk.tar.xz -C "$HOME/theos/sdks"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+      - name: Analyze Objective-C and compile the rootless binaries
+        run: |
+          set -euo pipefail
+          python3 scripts/analyze.py
+          make -j3 clean
+          make -j3 package FINALPACKAGE=1
+      - name: Verify package and stage the shared Sileo source
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_package.py --release packages/*.deb
+          git clone --depth 1 --branch gh-pages https://github.com/Rshad97/FreeFall-Rootless.git "$RUNNER_TEMP/source"
+          python3 scripts/source.py "$RUNNER_TEMP/source" --add packages/*.deb
+          cd packages
+          shasum -a 256 *.deb > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BatteryGuardian-1.0.0
+          path: packages/
+          if-no-files-found: error
+  release:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: BatteryGuardian-1.0.0
+          path: packages
+      - name: Publish verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd packages && sha256sum -c SHA256SUMS)
+          if ! gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release create v1.0.0 packages/*.deb packages/SHA256SUMS --target "$GITHUB_SHA" --title 'BatteryGuardian – Rootless v1.0.0' --notes-file CHANGELOG.md
+          fi

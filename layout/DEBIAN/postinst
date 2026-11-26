@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+prefix="${DPKG_ROOT:-}/var/jb"
+if [ "${1:-configure}" = configure ]; then
+  "$prefix/usr/libexec/batteryguardian/bgrestore" install
+  if [ -x "$prefix/usr/bin/uicache" ]; then "$prefix/usr/bin/uicache" -p "$prefix/Applications/BatteryGuardian.app"; fi
+fi

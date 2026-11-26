@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>BGModule</string>
+	<key>CFBundleDisplayName</key>
+	<string>BGModule</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.rashad.batteryguardian.module</string>
+	<key>CFBundleExecutable</key>
+	<string>BGModule</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>NSPrincipalClass</key>
+	<string>BGModule</string>
+	<key>CCSModuleSize</key>
+	<dict>
+		<key>Portrait</key>
+		<dict>
+			<key>Width</key>
+			<integer>1</integer>
+			<key>Height</key>
+			<integer>1</integer>
+		</dict>
+		<key>Landscape</key>
+		<dict>
+			<key>Width</key>
+			<integer>1</integer>
+			<key>Height</key>
+			<integer>1</integer>
+		</dict>
+	</dict>
+	<key>CCSModuleSizePrototype</key>
+	<false/>
+</dict>
+</plist>

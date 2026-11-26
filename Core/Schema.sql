@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS samples(
+ id INTEGER PRIMARY KEY, t REAL NOT NULL, pct REAL, temp REAL, mv REAL, ma REAL, watts REAL,
+ design REAL, full REAL, health REAL, cycles INTEGER, state INTEGER NOT NULL, thermal INTEGER,
+ rate REAL, eta REAL, source TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS samples_time ON samples(t);
+CREATE TABLE IF NOT EXISTS activity(t REAL NOT NULL, bundle TEXT NOT NULL, name TEXT NOT NULL, seconds REAL NOT NULL CHECK(seconds>0));
+CREATE INDEX IF NOT EXISTS activity_time ON activity(t);
+CREATE TABLE IF NOT EXISTS events(t REAL NOT NULL, kind TEXT NOT NULL, message TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS event_time ON events(t);
+CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v BLOB NOT NULL);
+PRAGMA user_version=1;
