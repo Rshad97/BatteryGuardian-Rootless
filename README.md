@@ -38,4 +38,4 @@ SQLite history is stored in the mobile user's private BatteryGuardian directory.
 
 ## Development and verification
 
-See [Compatibility and QA](Docs/Compatibility.md), [the test suite](Tests), [build runs](https://github.com/Rshad97/BatteryGuardian-Rootless/actions) and [the changelog](CHANGELOG.md).
+See [the release test results](Docs/TestResults.md), [compatibility and device checks](Docs/Compatibility.md), [the test suite](Tests), [build runs](https://github.com/Rshad97/BatteryGuardian-Rootless/actions) and [the changelog](CHANGELOG.md).
