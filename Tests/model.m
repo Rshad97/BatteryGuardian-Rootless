@@ -22,7 +22,7 @@ int main(void){@autoreleasepool{
     BGStore *s=BGStore.shared;assert(s.available);assert(BGSetAll(c));assert([BGSettings() isEqual:c]);
     assert(!BGSet(@"interval",@0));assert([BGSettings() isEqual:c]);
     dispatch_apply(24,dispatch_get_global_queue(QOS_CLASS_DEFAULT,0),^(size_t i){assert(BGSet(@"interval",@(60+i)));});
-    assert(BGValidConfig(BGSettings()));assert([s record:@{@"t":@100,@"state":@0,@"source":@"test"}]);
+    assert(BGValidConfig(BGSettings()));NSDictionary *unknown=@{@"t":@100,@"state":@0,@"source":@"test"};assert([s record:unknown]);
     assert([s rows:@"SELECT pct FROM samples WHERE pct IS NULL" args:@[]].count==1);
     assert([s transaction:^BOOL{return [s put:@"before" key:@"journal"];}]);
     assert(![s transaction:^BOOL{[s put:@"lost" key:@"journal"];return NO;}]);assert([[s value:@"journal"] isEqual:@"before"]);

@@ -1,4 +1,5 @@
 #import "Panel.h"
+#import <objc/message.h>
 #import <notify.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 @interface BGPanel ()
@@ -42,6 +43,16 @@
         d.textProperties.font=[UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
         NSNumber *pct=[[BGStore.shared value:@"latest"] objectForKey:@"pct"];
         d.image=[UIImage systemImageNamed:@"battery.75"];d.imageProperties.tintColor=!pct?UIColor.secondaryLabelColor:pct.intValue<=20?UIColor.systemOrangeColor:UIColor.systemTealColor;
+    }
+    if([self.page isEqual:@"Foreground ranking"] && [r[@"value"] containsString:@" · "]){
+        NSString *bundle=[r[@"value"] componentsSeparatedByString:@" · "].firstObject;
+        SEL selector=NSSelectorFromString(@"_applicationIconImageForBundleIdentifier:format:scale:");
+        id cls=UIImage.class;double scale=UIScreen.mainScreen.scale;
+        if(BGMethod(cls,selector,"@",@[@"@",@"i",@"d"]))
+            d.image=((id(*)(id,SEL,id,int,double))objc_msgSend)(cls,selector,bundle,0,scale);
+        else if(BGMethod(cls,selector,"@",@[@"@",@"q",@"d"]))
+            d.image=((id(*)(id,SEL,id,long long,double))objc_msgSend)(cls,selector,bundle,0,scale);
+        d.imageProperties.maximumSize=CGSizeMake(36,36);
     }
     cell.contentConfiguration=d;cell.accessoryType=r[@"action"]?UITableViewCellAccessoryDisclosureIndicator:UITableViewCellAccessoryNone;
     cell.selectionStyle=r[@"action"]?UITableViewCellSelectionStyleDefault:UITableViewCellSelectionStyleNone;return cell;

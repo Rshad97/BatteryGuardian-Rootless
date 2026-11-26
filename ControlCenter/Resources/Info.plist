@@ -37,7 +37,17 @@
 			<integer>1</integer>
 		</dict>
 	</dict>
-	<key>CCSModuleSizePrototype</key>
+	<key>CCSGetModuleSizeAtRuntime</key>
 	<false/>
+	<key>MinimumOSVersion</key>
+	<string>17.0</string>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+	</array>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>iPhoneOS</string>
+	</array>
 </dict>
 </plist>

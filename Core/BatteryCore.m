@@ -19,7 +19,7 @@ static void schedule(int delay){
 static void stopCollection(void){
     active=NO;generation++;[timer invalidate];timer=nil;
     for(id o in observers)[NSNotificationCenter.defaultCenter removeObserver:o];observers=nil;
-    if(ownsBatteryObservation)UIDevice.currentDevice.batteryMonitoringEnabled=NO;
+    if(ownsBatteryObservation && !isHost)UIDevice.currentDevice.batteryMonitoringEnabled=NO;
     ownsBatteryObservation=NO;lastContext=nil;lastAt=lastUptime=0;
 }
 static void suspendModule(void){
